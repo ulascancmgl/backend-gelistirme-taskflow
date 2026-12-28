@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="TaskFlow: task distribution API for a mobile app studio">
+  <rect width="1200" height="300" rx="16" fill="#0b0f0d"/>
+  <g font-family="Helvetica, Arial, sans-serif">
+    <text x="64" y="142" font-size="84" font-weight="700" fill="#22c55e">TaskFlow</text>
+    <text x="66" y="190" font-size="25" fill="#e5e7eb">Task distribution API for a mobile app studio</text>
+    <text x="66" y="232" font-size="19" fill="#8b9a92">Node.js  ·  Express  ·  JWT  ·  JSON storage  ·  Swagger</text>
+    <g font-size="16" fill="#d1d5db">
+      <g fill="#151c18" stroke="#28352d"><rect x="730" y="54" width="126" height="192" rx="10"/><rect x="872" y="54" width="126" height="192" rx="10"/><rect x="1014" y="54" width="126" height="192" rx="10"/></g>
+      <text x="746" y="82">pending</text><text x="888" y="82">in_progress</text><text x="1030" y="82">completed</text>
+    </g>
+    <g fill="#26332c"><rect x="744" y="98" width="98" height="38" rx="6"/><rect x="744" y="146" width="98" height="38" rx="6"/><rect x="744" y="194" width="98" height="38" rx="6"/></g>
+    <g fill="#8a5a12"><rect x="886" y="98" width="98" height="38" rx="6"/><rect x="886" y="146" width="98" height="38" rx="6"/></g>
+    <rect x="1028" y="98" width="98" height="38" rx="6" fill="#15803d"/>
+  </g>
+</svg>
