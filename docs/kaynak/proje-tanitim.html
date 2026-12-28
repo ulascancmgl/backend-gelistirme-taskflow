@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Backend Geliştirme - Proje Tanıtım Dokümanı</title>
+<style>
+@page{size:A4;margin:16mm 18mm}
+body{font:10.3pt/1.5 "Helvetica Neue",Arial,sans-serif;color:#1c2420;margin:0}
+header{border-bottom:3px solid #16a34a;padding-bottom:10px;margin-bottom:14px}
+h1{font-size:25pt;margin:0;color:#15803d}header p{margin:2px 0;color:#4b5a52}
+h2{font-size:13pt;color:#15803d;margin:16px 0 5px;break-after:avoid}
+p{margin:0 0 7px}ul{margin:0 0 7px;padding-left:18px}li{margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0;break-inside:avoid}
+th,td{border:1px solid #cfd8d3;padding:5px 8px;text-align:left;vertical-align:top}th{background:#ecfdf3}
+code{font:9.2pt Menlo,monospace}
+</style></head><body>
+<header><h1>TaskFlow</h1><p><b>Mobil uygulama stüdyosu için görev dağılımı API'si</b></p>
+<p>Backend Geliştirme Eğitimi · Proje Tanıtım Dokümanı · Hazırlayan: Ulaşcan Çomoğlu</p></header>
+<h2>1. Projenin amacı</h2>
+<p>TaskFlow, bir yazılım ekibinde görevlerin kime ait olduğunu, hangi aşamada bulunduğunu ve hangisinin öncelikli olduğunu tek bir yerden takip etmeyi sağlayan bir REST API'dir. Proje; Node.js, Express.js, routing, middleware, CRUD ve veri yönetimi konularını çalışan bir sistemde bir araya getirir.</p>
+<h2>2. Senaryo</h2>
+<p>Aynı anda birden fazla mobil uygulama geliştiren bir yazılım şirketinde yeni özellikler, hata düzeltmeleri, tasarım işleri ve mağaza yayınları aynı ekip tarafından yürütülür. İşler mesajlaşma üzerinden dağıtıldığında sorumlular ve öncelikler belirsizleşir.</p>
+<p>TaskFlow'da yönetici görevi oluşturur, uygulamayı, platformu ve önceliği belirler, bir geliştiriciye atar. Geliştirici kendi görevinin durumunu günceller. Yönetici, raporlardan genel durumu görür.</p>
+<p><b>Örnek:</b> "Giriş ekranındaki çökmeyi düzelt" görevi; Fitness App projesi, iOS platformu, hata türü ve yüksek öncelikle <code>musa</code> kullanıcısına atanır. Görev sırasıyla <code>pending</code>, <code>in_progress</code> ve <code>completed</code> durumlarından geçer.</p>
+<h2>3. Temel özellikler</h2>
+<table><tr><th style="width:30%">Özellik</th><th>Açıklama</th></tr>
+<tr><td>Görev yönetimi (CRUD)</td><td>Ekleme, listeleme, detay, güncelleme ve silme</td></tr>
+<tr><td>Logger middleware</td><td>Her isteğin metodunu, yolunu ve zaman damgasını kaydeder</td></tr>
+<tr><td>Kullanıcı girişi</td><td>JWT ile kimlik doğrulama; yönetici ve geliştirici rolleri</td></tr>
+<tr><td>Doğrulama</td><td>Eksik veya geçersiz veride açıklayıcı mesajla 400 yanıtı</td></tr>
+<tr><td>Arama ve filtreleme</td><td>Durum, öncelik ve kişiye göre listeleme; arama, sıralama, sayfalama</td></tr>
+<tr><td>Raporlama</td><td>Tamamlanan ve bekleyen görev sayıları ile genel özet</td></tr>
+<tr><td>Swagger</td><td>API'nin tarayıcıdan incelenip denenebildiği etkileşimli doküman</td></tr></table>
+<p>Yönergedeki zorunlu kapsam görev yönetimi ve logger'dır. Doğrulama, filtreleme ve raporlama yönergenin isteğe bağlı pratikleridir; kullanıcı girişi ve Swagger projeye özgü eklemelerdir.</p>
+<h2>4. Roller</h2>
+<table><tr><th style="width:30%">Rol</th><th>Yapabildikleri</th></tr>
+<tr><td>Yönetici (<code>manager</code>)</td><td>Görev oluşturur, atar, günceller, siler; tüm görevleri ve raporları görür</td></tr>
+<tr><td>Geliştirici (<code>developer</code>)</td><td>Görevleri ve raporları görür; yalnızca kendisine atanan görevin durumunu değiştirir</td></tr></table>
+<h2>5. Teknik yapı</h2>
+<table><tr><th style="width:30%">Bileşen</th><th>Seçim</th></tr>
+<tr><td>Çalışma ortamı</td><td>Node.js, JavaScript</td></tr><tr><td>Sunucu</td><td>Express.js</td></tr>
+<tr><td>Veri</td><td>SQLite (Node.js içindeki <code>node:sqlite</code> modülü); ayrı bir veritabanı kurulumu gerektirmez</td></tr>
+<tr><td>Test</td><td>Postman koleksiyonu ve otomatik API testleri</td></tr></table>
+<p>Kod; routes, controllers, services ve repositories katmanlarına ayrılır. Böylece HTTP işlemleri, iş kuralları ve veritabanı sorguları birbirinden bağımsız değiştirilebilir ve test edilebilir.</p>
+<h2>6. Temel endpoint'ler</h2>
+<table><tr><th style="width:30%">İşlem</th><th>Endpoint</th></tr>
+<tr><td>Görev ekleme</td><td><code>POST /tasks</code></td></tr><tr><td>Görev listeleme</td><td><code>GET /tasks</code></td></tr>
+<tr><td>Görev detayı</td><td><code>GET /tasks/:id</code></td></tr><tr><td>Görev güncelleme</td><td><code>PUT /tasks/:id</code></td></tr>
+<tr><td>Görev silme</td><td><code>DELETE /tasks/:id</code></td></tr></table>
+</body></html>
