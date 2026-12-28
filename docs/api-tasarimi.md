@@ -10,7 +10,7 @@ flowchart LR
     M --> C[Controllers]
     C --> S[Services]
     S --> P[Repositories]
-    P --> D[(SQLite)]
+    P --> D[(JSON dosyası)]
 ```
 
 | Katman | Sorumluluk |
@@ -19,7 +19,7 @@ flowchart LR
 | Middleware | Loglama, kimlik doğrulama, girdi doğrulama, hata yanıtı |
 | Controllers | HTTP isteğini okur, HTTP yanıtını yazar |
 | Services | İş kuralları ve yetki kararları |
-| Repositories | SQL sorguları |
+| Repositories | Veri okuma ve yazma |
 
 ## Endpoint listesi
 
@@ -89,9 +89,9 @@ biçimindedir. Hatalar tek bir yapıyı izler:
 | Kayıtta kendini yönetici yapma | `role` alanı kabul edilmez, istek 400 ile reddedilir |
 | Parola tahmini | Deneme sınırı; kullanıcı adı ve parola hatasında aynı mesaj |
 | Kullanıcı adı keşfi | Kullanıcı yoksa da aynı maliyette parola kontrolü yapılır. Kayıt ucundaki 409 yanıtı adın kullanıldığını yine de gösterir; bu, bilinçli kabul edilen bir sınırdır |
-| Veritabanı sızıntısı | Parolalar kullanıcıya özel tuz ile scrypt özeti olarak saklanır |
+| Veri dosyası sızıntısı | Parolalar kullanıcıya özel tuz ile scrypt özeti olarak saklanır |
 | Sahte token | Yalnızca HS256, en az 32 karakterlik gizli anahtar, 1 saatlik süre |
-| Eski yetkiyle erişim | Rol token'dan değil, her istekte veritabanından okunur |
-| SQL enjeksiyonu | Parametreli sorgular; sıralama alanları sabit listeden seçilir |
+| Eski yetkiyle erişim | Rol token'dan değil, her istekte veri dosyasından okunur |
+| İstenmeyen alan yazma | Şemada olmayan her alan 400 ile reddedilir |
 | Loglardan sızıntı | Logger yalnızca yol yazar; sorgu dizesi, gövde ve token loglanmaz |
 | Aşırı büyük istek | JSON gövdesi 100 KB ile sınırlıdır |

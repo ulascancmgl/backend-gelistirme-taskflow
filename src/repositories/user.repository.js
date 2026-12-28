@@ -1,24 +1,28 @@
-const PUBLIC_COLUMNS = 'id, username, full_name AS fullName, role, created_at AS createdAt';
+function withoutPassword(user) {
+  if (!user) return undefined;
+  const { passwordHash: _hidden, ...rest } = user;
+  return rest;
+}
 
-export function createUserRepository(db) {
-  const insert = db.prepare(`
-    INSERT INTO users (username, full_name, password_hash, role, created_at)
-    VALUES (:username, :fullName, :passwordHash, :role, :createdAt)
-    ON CONFLICT (username) DO NOTHING
-    RETURNING ${PUBLIC_COLUMNS}
-  `);
-  const selectById = db.prepare(`SELECT ${PUBLIC_COLUMNS} FROM users WHERE id = ?`);
-  const selectCredentials = db.prepare(
-    'SELECT id, password_hash AS passwordHash FROM users WHERE username = ?',
-  );
-  const selectExists = db.prepare('SELECT 1 FROM users WHERE username = ?');
+/** @param {ReturnType<import('../database/json-store.js').createJsonStore>} store */
+export function createUserRepository(store) {
+  const findByUsername = username => store.read().users.find(user => user.username === username);
 
   return {
     /** Kullanıcı adı alınmışsa undefined döner. */
-    create: user => insert.get(user),
-    findById: id => selectById.get(id),
+    create: input =>
+      store.update(data => {
+        if (data.users.some(user => user.username === input.username)) return undefined;
+        const user = { id: data.nextIds.users++, ...input };
+        data.users.push(user);
+        return withoutPassword(user);
+      }),
+    findById: id => withoutPassword(store.read().users.find(user => user.id === id)),
     /** Parola özetini içerir; yalnızca giriş kontrolünde kullanılmalıdır. */
-    findCredentials: username => selectCredentials.get(username),
-    exists: username => selectExists.get(username) !== undefined,
+    findCredentials(username) {
+      const user = findByUsername(username);
+      return user && { id: user.id, passwordHash: user.passwordHash };
+    },
+    exists: username => findByUsername(username) !== undefined,
   };
 }

@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs';
 
 const content = `PORT=3000
 JWT_SECRET=${randomBytes(48).toString('base64url')}
-DATABASE_PATH=data/taskflow.db
+DATA_FILE=data/taskflow.json
 `;
 
 try {

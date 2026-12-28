@@ -1,6 +1,6 @@
 const DEFAULT_PORT = 3000;
 const MAX_PORT = 65535;
-const DEFAULT_DATABASE_PATH = 'data/taskflow.db';
+const DEFAULT_DATA_FILE = 'data/taskflow.json';
 const MIN_SECRET_LENGTH = 32;
 
 function readPort(value) {
@@ -29,6 +29,6 @@ export function loadConfig(env) {
   return Object.freeze({
     port: readPort(env.PORT),
     jwtSecret: readSecret(env.JWT_SECRET),
-    databasePath: env.DATABASE_PATH || DEFAULT_DATABASE_PATH,
+    dataFile: env.DATA_FILE || DEFAULT_DATA_FILE,
   });
 }

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import jwt from 'jsonwebtoken';
 import { createApi, JWT_SECRET, PASSWORD, TASK } from './helpers/api.js';
@@ -52,13 +53,13 @@ test('yanlış parola ve bilinmeyen kullanıcı aynı yanıtı alır', async () 
   assert.deepEqual(wrong.body, unknown.body);
 });
 
-test('parolalar veritabanında tuzlu özet olarak saklanır', async () => {
+test('parolalar veri dosyasında tuzlu özet olarak saklanır', async () => {
   const api = createApi();
   await api.signIn('musa');
   await api.signIn('elif');
-  const hashes = api.db.prepare('SELECT password_hash AS hash FROM users').all();
-  assert.notEqual(hashes[0].hash, hashes[1].hash);
-  for (const { hash } of hashes) assert.ok(!hash.includes(PASSWORD));
+  const [musa, elif] = api.store.read().users;
+  assert.notEqual(musa.passwordHash, elif.passwordHash);
+  assert.ok(!readFileSync(api.dataFile, 'utf8').includes(PASSWORD));
 });
 
 test('token olmadan her korumalı uç 401 döndürür', async () => {
@@ -100,9 +101,9 @@ test('sahte, süresi dolmuş ve imzasız tokenlar reddedilir', async () => {
 test('silinen kullanıcının tokenı geçersiz olur, rol değişikliği hemen uygulanır', async () => {
   const api = createApi();
   const musa = await api.signIn('musa');
-  api.db.exec("UPDATE users SET role = 'manager' WHERE username = 'musa'");
+  api.store.update(data => (data.users[0].role = 'manager'));
   assert.equal((await musa.get('/auth/me')).body.data.role, 'manager');
-  api.db.exec("DELETE FROM users WHERE username = 'musa'");
+  api.store.update(data => (data.users = []));
   assert.equal((await musa.get('/auth/me')).status, 401);
 });
 

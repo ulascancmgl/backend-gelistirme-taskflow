@@ -25,7 +25,7 @@ export function createAuthService({ users, passwords, tokens, now = () => new Da
       return { token: tokens.issue(credentials.id), user: users.findById(credentials.id) };
     },
 
-    /** Kullanıcı ve rolü her istekte veritabanından okunur; token'daki eski yetkiye güvenilmez. */
+    /** Kullanıcı ve rolü her istekte veri dosyasından okunur; token'daki eski yetkiye güvenilmez. */
     authenticate(token) {
       const userId = tokens.verify(token);
       const user = userId === null ? undefined : users.findById(userId);

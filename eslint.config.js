@@ -10,7 +10,7 @@ export default [
       eqeqeq: 'error',
       'no-var': 'error',
       'prefer-const': 'error',
-      'no-unused-vars': ['error', { args: 'after-used' }],
+      'no-unused-vars': ['error', { args: 'after-used', varsIgnorePattern: '^_' }],
     },
   },
 ];

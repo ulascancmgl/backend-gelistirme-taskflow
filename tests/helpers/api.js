@@ -1,7 +1,10 @@
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { after } from 'node:test';
 import request from 'supertest';
 import { createApp } from '../../src/app.js';
-import { openDatabase } from '../../src/database/connection.js';
+import { createJsonStore } from '../../src/database/json-store.js';
 import { ROLES } from '../../src/domain.js';
 import { createServices } from '../../src/services/index.js';
 
@@ -14,11 +17,13 @@ export const TASK = Object.freeze({
   priority: 'high',
 });
 
-/** Bellekte çalışan, dosyalar ve testler arasında paylaşılmayan bir API kurar. */
+/** Her testte ayrı bir geçici veri dosyası kullanan bir API kurar. */
 export function createApi(options = {}) {
-  const db = openDatabase(':memory:');
-  after(() => db.close());
-  const services = createServices({ db, jwtSecret: JWT_SECRET });
+  const directory = mkdtempSync(join(tmpdir(), 'taskflow-test-'));
+  after(() => rmSync(directory, { recursive: true, force: true }));
+  const dataFile = join(directory, 'data', 'taskflow.json');
+  const store = createJsonStore(dataFile);
+  const services = createServices({ store, jwtSecret: JWT_SECRET });
   const lines = [];
   const errors = [];
   const output = { log: line => lines.push(line), error: error => errors.push(error) };
@@ -41,7 +46,8 @@ export function createApi(options = {}) {
   }
 
   return {
-    db,
+    dataFile,
+    store,
     lines,
     errors,
     anonymous: request(app),

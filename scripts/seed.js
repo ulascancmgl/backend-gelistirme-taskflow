@@ -1,6 +1,6 @@
 // Demo hesaplarını ve örnek görevleri ekler. Parolalar herkese açıktır; yalnızca yerel deneme içindir.
 import { loadConfig } from '../src/config/env.js';
-import { openDatabase } from '../src/database/connection.js';
+import { createJsonStore } from '../src/database/json-store.js';
 import { ROLES } from '../src/domain.js';
 import { createServices } from '../src/services/index.js';
 import { taskSchema } from '../src/validation/task.schema.js';
@@ -43,22 +43,18 @@ if (process.env.NODE_ENV === 'production') {
   throw new Error('Demo verisi production ortamına eklenmez.');
 }
 
-const { databasePath, jwtSecret } = loadConfig(process.env);
-const db = openDatabase(databasePath);
-try {
-  if (db.prepare('SELECT 1 FROM users LIMIT 1').get()) {
-    console.log('Veritabanında kullanıcı var, demo verisi eklenmedi.');
-  } else {
-    const { authService, taskService } = createServices({ db, jwtSecret });
-    const [manager] = await Promise.all(
-      USERS.map(({ role, ...user }) =>
-        authService.register({ ...user, password: DEMO_PASSWORD }, role),
-      ),
-    );
-    for (const task of TASKS) taskService.create(manager, validate(taskSchema, task));
-    console.log(`Demo hesapları: ${USERS.map(user => user.username).join(', ')}`);
-    console.log(`Parola (hepsi için): ${DEMO_PASSWORD}`);
-  }
-} finally {
-  db.close();
+const { dataFile, jwtSecret } = loadConfig(process.env);
+const store = createJsonStore(dataFile);
+if (store.read().users.length > 0) {
+  console.log('Veri dosyasında kullanıcı var, demo verisi eklenmedi.');
+} else {
+  const { authService, taskService } = createServices({ store, jwtSecret });
+  const [manager] = await Promise.all(
+    USERS.map(({ role, ...user }) =>
+      authService.register({ ...user, password: DEMO_PASSWORD }, role),
+    ),
+  );
+  for (const task of TASKS) taskService.create(manager, validate(taskSchema, task));
+  console.log(`Demo hesapları: ${USERS.map(user => user.username).join(', ')}`);
+  console.log(`Parola (hepsi için): ${DEMO_PASSWORD}`);
 }

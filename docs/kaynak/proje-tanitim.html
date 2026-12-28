@@ -36,9 +36,9 @@ code{font:9.2pt Menlo,monospace}
 <h2>5. Teknik yapı</h2>
 <table><tr><th style="width:30%">Bileşen</th><th>Seçim</th></tr>
 <tr><td>Çalışma ortamı</td><td>Node.js, JavaScript</td></tr><tr><td>Sunucu</td><td>Express.js</td></tr>
-<tr><td>Veri</td><td>SQLite (Node.js içindeki <code>node:sqlite</code> modülü); ayrı bir veritabanı kurulumu gerektirmez</td></tr>
+<tr><td>Veri</td><td>JSON dosyası; ayrı bir veritabanı sunucusu veya kurulumu gerektirmez</td></tr>
 <tr><td>Test</td><td>Postman koleksiyonu ve otomatik API testleri</td></tr></table>
-<p>Kod; routes, controllers, services ve repositories katmanlarına ayrılır. Böylece HTTP işlemleri, iş kuralları ve veritabanı sorguları birbirinden bağımsız değiştirilebilir ve test edilebilir.</p>
+<p>Kod; routes, controllers, services ve repositories katmanlarına ayrılır. Böylece HTTP işlemleri, iş kuralları ve veri işlemleri birbirinden bağımsız değiştirilebilir ve test edilebilir.</p>
 <h2>6. Temel endpoint'ler</h2>
 <table><tr><th style="width:30%">İşlem</th><th>Endpoint</th></tr>
 <tr><td>Görev ekleme</td><td><code>POST /tasks</code></td></tr><tr><td>Görev listeleme</td><td><code>GET /tasks</code></td></tr>

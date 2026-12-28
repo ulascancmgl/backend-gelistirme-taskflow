@@ -1,11 +1,12 @@
 import { createApp } from './app.js';
 import { loadConfig } from './config/env.js';
-import { openDatabase } from './database/connection.js';
+import { createJsonStore } from './database/json-store.js';
 import { createServices } from './services/index.js';
 
 const config = loadConfig(process.env);
-const db = openDatabase(config.databasePath);
-const app = createApp({ services: createServices({ db, jwtSecret: config.jwtSecret }) });
+const store = createJsonStore(config.dataFile);
+store.read(); // Bozuk veri dosyasıyla sunucu hiç başlamasın.
+const app = createApp({ services: createServices({ store, jwtSecret: config.jwtSecret }) });
 
 const server = app.listen(config.port, error => {
   if (error) throw error;
@@ -13,7 +14,7 @@ const server = app.listen(config.port, error => {
 });
 
 function shutdown() {
-  server.close(() => db.close());
+  server.close();
 }
 
 process.once('SIGINT', shutdown);

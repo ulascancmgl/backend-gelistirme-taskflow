@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { setTimeout as wait } from 'node:timers/promises';
 import { loadConfig } from '../src/config/env.js';
@@ -32,7 +33,7 @@ test('bozuk JSON 400, 100 KB üstündeki gövde 413 döndürür', async () => {
 test('beklenmeyen hata 500 döner, ayrıntı istemciye sızmaz ama kaydedilir', async () => {
   const api = createApi();
   const manager = await api.signInManager();
-  api.db.exec('DROP TABLE tasks');
+  writeFileSync(api.dataFile, '{bozuk');
   const res = await manager.get('/tasks');
   assert.equal(res.status, 500);
   assert.deepEqual(res.body, {

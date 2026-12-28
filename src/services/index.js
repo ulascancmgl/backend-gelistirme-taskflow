@@ -5,10 +5,10 @@ import { createTokenService } from '../security/token.js';
 import { createAuthService } from './auth.service.js';
 import { createTaskService } from './task.service.js';
 
-/** Servisleri veritabanı bağlantısı ve gizli anahtarla kurar. */
-export function createServices({ db, jwtSecret }) {
-  const users = createUserRepository(db);
-  const tasks = createTaskRepository(db);
+/** Servisleri veri deposu ve gizli anahtarla kurar. */
+export function createServices({ store, jwtSecret }) {
+  const users = createUserRepository(store);
+  const tasks = createTaskRepository(store);
   return {
     authService: createAuthService({
       users,
