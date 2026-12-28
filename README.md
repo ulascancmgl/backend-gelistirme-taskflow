@@ -103,6 +103,28 @@ npm run lint
 **Postman:** [koleksiyonu](<postman/Backend Geliştirme - TaskFlow.postman_collection.json>) içe aktarın, sunucuyu
 başlatın ve istekleri sırayla gönderin. İlk istek giriş yapar, token diğer isteklere otomatik eklenir.
 
+### Postman ekran görüntüleri
+
+**1. Görev ekleme:** `POST /tasks` → `201 Created`
+
+![Görev ekleme](docs/ekran-goruntuleri/1-gorev-ekleme.png)
+
+**2. Görev listeleme:** `GET /tasks` → `200 OK`
+
+![Görev listeleme](docs/ekran-goruntuleri/2-gorev-listeleme.png)
+
+**3. Görev detayı:** `GET /tasks/:id` → `200 OK`
+
+![Görev detayı](docs/ekran-goruntuleri/3-gorev-detayi.png)
+
+**4. Görev güncelleme:** `PUT /tasks/:id` → `200 OK`
+
+![Görev güncelleme](docs/ekran-goruntuleri/4-gorev-guncelleme.png)
+
+**5. Görev silme:** `DELETE /tasks/:id` → `204 No Content`
+
+![Görev silme](docs/ekran-goruntuleri/5-gorev-silme.png)
+
 ## Docker
 
 ```bash
