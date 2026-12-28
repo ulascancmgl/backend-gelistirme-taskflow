@@ -36,7 +36,7 @@ flowchart LR
 | PATCH | `/tasks/:id` | Kısmi güncelleme | manager; developer yalnızca kendi görevinin `status` alanı | 200 |
 | DELETE | `/tasks/:id` | Görev silme | manager | 204 |
 
-Liste parametreleri: `status`, `priority`, `sort` (`createdAt`, `updatedAt`, `title`), `order` (`asc`, `desc`),
+Liste parametreleri: `status`, `priority`, `sort` (`createdAt`, `updatedAt`), `order` (`desc` varsayılan, `asc`),
 `page` (varsayılan 1), `limit` (varsayılan 20, en fazla 100).
 
 ### Kimlik

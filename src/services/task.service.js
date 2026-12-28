@@ -48,7 +48,14 @@ export function createTaskService({ tasks, users, now = () => new Date() }) {
       });
     },
 
-    list: () => tasks.findAll(),
+    list(query) {
+      const { tasks: page, total } = tasks.findPage(query);
+      const { page: number, limit } = query;
+      return {
+        tasks: page,
+        pagination: { page: number, limit, total, totalPages: Math.ceil(total / limit) },
+      };
+    },
 
     getById: id => requireTask(tasks.findById(id)),
 

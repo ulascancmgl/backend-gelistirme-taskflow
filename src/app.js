@@ -1,6 +1,7 @@
 import express from 'express';
 import helmet from 'helmet';
 import { createAuthController } from './controllers/auth.controller.js';
+import { createReportController } from './controllers/report.controller.js';
 import { createTaskController } from './controllers/task.controller.js';
 import { createAuthenticate } from './middleware/authenticate.js';
 import { createErrorHandler } from './middleware/error-handler.js';
@@ -23,6 +24,7 @@ export function createApp({
   app.use(
     createRouter({
       authController: createAuthController(services.authService),
+      reportController: createReportController(services.reportService),
       taskController: createTaskController(services.taskService),
       authenticate: createAuthenticate(services.authService),
       authAttemptLimit,

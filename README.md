@@ -2,7 +2,7 @@
 
 Mobil uygulama stüdyosu için görev dağılımı REST API'si. Node.js ve Express ile geliştirilmektedir.
 
-> Proje aşama aşama geliştiriliyor. Şu an: **Aşama 3, görev yönetimi, logger ve kullanıcı girişi**.
+> Proje aşama aşama geliştiriliyor. Şu an: **Aşama 4, filtreleme, arama ve raporlar**.
 
 - [Proje Tanıtım Dokümanı](<docs/Backend Geliştirme - Proje Tanıtım Dokümanı.pdf>)
 - [Veri Modeli](docs/veri-modeli.md)

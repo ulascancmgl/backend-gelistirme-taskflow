@@ -5,7 +5,8 @@ export function createTaskController(taskService) {
       res.status(201).location(`/tasks/${task.id}`).json({ data: task });
     },
     list(req, res) {
-      res.json({ data: taskService.list() });
+      const { tasks, pagination } = taskService.list({ ...req.valid.query, ...req.valid.params });
+      res.json({ data: tasks, pagination });
     },
     getById(req, res) {
       res.json({ data: taskService.getById(req.valid.params.id) });

@@ -16,3 +16,19 @@ export const taskSchema = {
 export const taskIdSchema = {
   id: { rule: integer(1, Number.MAX_SAFE_INTEGER), required: true },
 };
+
+export const assigneeSchema = { assignee: { rule: username, required: true } };
+
+export const taskListSchema = {
+  status: { rule: oneOf(TASK_STATUSES) },
+  priority: { rule: oneOf(TASK_PRIORITIES) },
+  sort: { rule: oneOf(['createdAt', 'updatedAt']), default: 'createdAt' },
+  order: { rule: oneOf(['asc', 'desc']), default: 'desc' },
+  page: { rule: integer(1, 1_000_000), default: 1 },
+  limit: { rule: integer(1, 100), default: 20 },
+};
+
+export const taskSearchSchema = {
+  ...taskListSchema,
+  keyword: { rule: text(1, 100), required: true },
+};
