@@ -68,7 +68,7 @@ npm run lint
 A [Postman collection](<postman/Backend Geliştirme - TaskFlow.postman_collection.json>) is included; its first request
 logs in and the token is reused by the rest.
 
-Postman results: [Create](docs/ekran-goruntuleri/1-gorev-ekleme.png) · [List](docs/ekran-goruntuleri/2-gorev-listeleme.png) · [Detail](docs/ekran-goruntuleri/3-gorev-detayi.png) · [Update](docs/ekran-goruntuleri/4-gorev-guncelleme.png) · [Delete](docs/ekran-goruntuleri/5-gorev-silme.png)
+Postman results ([all 26 requests](docs/ekran-goruntuleri/README.md)): [Create](docs/ekran-goruntuleri/01-gorev-ekleme.png) · [List](docs/ekran-goruntuleri/02-gorev-listeleme.png) · [Detail](docs/ekran-goruntuleri/03-gorev-detayi.png) · [Update](docs/ekran-goruntuleri/04-gorev-guncelleme.png) · [Delete](docs/ekran-goruntuleri/05-gorev-silme.png)
 
 ## Docker
 
