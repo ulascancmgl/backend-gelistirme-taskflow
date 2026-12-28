@@ -15,15 +15,15 @@ const USERS = [
 const TASKS = [
   {
     title: 'Giriş ekranındaki çökmeyi düzelt',
-    description: 'iOS 18 üzerinde boş parola ile giriş denendiğinde uygulama kapanıyor.',
+    description: 'Boş parola ile giriş denendiğinde uygulama kapanıyor.',
     project: 'Fitness App', type: 'bug', platform: 'ios',
-    priority: 'high', status: 'in_progress', assignee: 'musa',
+    priority: 'high', status: 'pending', assignee: 'musa',
   },
   {
-    title: 'Antrenman geçmişi endpoint\'i',
+    title: "Antrenman geçmişi endpoint'i",
     description: 'Backend tarafında geçmiş antrenmanları tarih aralığına göre listele.',
     project: 'Fitness App', type: 'feature', platform: 'backend',
-    priority: 'medium', status: 'pending', assignee: 'elif',
+    priority: 'medium', status: 'in_progress', assignee: 'elif',
   },
   {
     title: 'Sipariş takip ekranı tasarımı',
@@ -36,6 +36,54 @@ const TASKS = [
     description: 'Sürüm notlarını hazırla ve incelemeye gönder.',
     project: 'Fitness App', type: 'release', platform: 'ios',
     priority: 'high', status: 'pending', assignee: null,
+  },
+  {
+    title: 'Bildirim izni akışı',
+    description: 'İzin reddedildiğinde kullanıcıyı ayarlara yönlendir.',
+    project: 'Kurye App', type: 'feature', platform: 'android',
+    priority: 'medium', status: 'completed', assignee: 'musa',
+  },
+  {
+    title: 'Backend yanıt sürelerini iyileştir',
+    description: 'Sipariş listesi yoğun saatlerde iki saniyeden uzun sürüyor.',
+    project: 'Kurye App', type: 'bug', platform: 'backend',
+    priority: 'high', status: 'in_progress', assignee: 'musa',
+  },
+  {
+    title: 'Karanlık tema renkleri',
+    description: 'Metin ve arka plan kontrastını erişilebilirlik ölçütlerine göre düzenle.',
+    project: 'Fitness App', type: 'design', platform: 'ios',
+    priority: 'low', status: 'pending', assignee: 'elif',
+  },
+  {
+    title: 'Ödeme ekranı doğrulaması',
+    description: 'Kart numarası eksik girildiğinde açıklayıcı bir uyarı göster.',
+    project: 'Kurye App', type: 'feature', platform: 'ios',
+    priority: 'high', status: 'completed', assignee: 'elif',
+  },
+  {
+    title: 'Google Play 1.4 yayını',
+    description: 'Mağaza görsellerini güncelle ve kademeli yayını başlat.',
+    project: 'Kurye App', type: 'release', platform: 'android',
+    priority: 'medium', status: 'pending', assignee: 'musa',
+  },
+  {
+    title: 'Adım sayacı hatası',
+    description: 'Gece yarısından sonra günlük adım sayısı sıfırlanmıyor.',
+    project: 'Fitness App', type: 'bug', platform: 'android',
+    priority: 'high', status: 'completed', assignee: 'musa',
+  },
+  {
+    title: 'Profil fotoğrafı yükleme',
+    description: 'Büyük görselleri yüklemeden önce küçült.',
+    project: 'Fitness App', type: 'feature', platform: 'android',
+    priority: 'low', status: 'in_progress', assignee: 'elif',
+  },
+  {
+    title: 'Backend günlük yedekleme',
+    description: 'Veri dosyasının günlük yedeğini al ve geri yüklemeyi dene.',
+    project: 'Kurye App', type: 'feature', platform: 'backend',
+    priority: 'medium', status: 'pending', assignee: null,
   },
 ];
 

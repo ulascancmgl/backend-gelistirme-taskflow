@@ -269,7 +269,7 @@
       "name": "2 - Filtreleme ve raporlar",
       "item": [
         {
-          "name": "Duruma göre filtreleme",
+          "name": "7. Duruma göre filtreleme",
           "event": [
             {
               "listen": "test",
@@ -302,7 +302,7 @@
           }
         },
         {
-          "name": "Önceliğe göre filtreleme",
+          "name": "8. Önceliğe göre filtreleme",
           "event": [
             {
               "listen": "test",
@@ -335,7 +335,7 @@
           }
         },
         {
-          "name": "Arama",
+          "name": "9. Arama",
           "event": [
             {
               "listen": "test",
@@ -369,7 +369,7 @@
           }
         },
         {
-          "name": "Kişiye göre listeleme",
+          "name": "10. Kişiye göre listeleme",
           "event": [
             {
               "listen": "test",
@@ -398,7 +398,7 @@
           }
         },
         {
-          "name": "Sayfalama",
+          "name": "11. Sayfalama",
           "event": [
             {
               "listen": "test",
@@ -435,7 +435,7 @@
           }
         },
         {
-          "name": "Sıralama",
+          "name": "12. Sıralama",
           "event": [
             {
               "listen": "test",
@@ -468,7 +468,7 @@
           }
         },
         {
-          "name": "Tamamlanan görev sayısı",
+          "name": "13. Tamamlanan görev sayısı",
           "event": [
             {
               "listen": "test",
@@ -496,7 +496,7 @@
           }
         },
         {
-          "name": "Bekleyen görev sayısı",
+          "name": "14. Bekleyen görev sayısı",
           "event": [
             {
               "listen": "test",
@@ -524,7 +524,7 @@
           }
         },
         {
-          "name": "Genel özet",
+          "name": "15. Genel özet",
           "event": [
             {
               "listen": "test",
@@ -554,10 +554,115 @@
       ]
     },
     {
-      "name": "3 - Hata ve yetki testleri",
+      "name": "3 - Hesap ve sistem",
       "item": [
         {
-          "name": "Token olmadan 401",
+          "name": "16. Sunucu durumu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Durum kodu 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "17. Kayıt",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Durum kodu 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Rol developer', () => pm.expect(pm.response.json().data.role).to.eql('developer'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Kullanıcı adına zaman damgası eklenir; böylece istek tekrar gönderilebilir.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"ayse-{{$timestamp}}\",\n  \"fullName\": \"Ayşe Demo\",\n  \"password\": \"guclu-bir-parola\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "18. Giriş yapan kullanıcı",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Durum kodu 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Hata ve yetki testleri",
+      "item": [
+        {
+          "name": "19. Token olmadan 401",
           "event": [
             {
               "listen": "test",
@@ -587,7 +692,7 @@
           }
         },
         {
-          "name": "Eksik veri 400",
+          "name": "20. Eksik veri 400",
           "event": [
             {
               "listen": "test",
@@ -624,7 +729,7 @@
           }
         },
         {
-          "name": "Yanlış parola 401",
+          "name": "21. Yanlış parola 401",
           "event": [
             {
               "listen": "test",
@@ -664,7 +769,47 @@
           }
         },
         {
-          "name": "Giriş (geliştirici)",
+          "name": "22. Kullanılan kullanıcı adı 409",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Durum kodu 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"musa\",\n  \"fullName\": \"Musa Demo\",\n  \"password\": \"guclu-bir-parola\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "23. Giriş (geliştirici)",
           "event": [
             {
               "listen": "test",
@@ -706,7 +851,46 @@
           }
         },
         {
-          "name": "Geliştirici görev ekleyemez 403",
+          "name": "24. Kendi görevinin durumu (PATCH)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Durum kodu 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Durum güncellendi', () => pm.expect(pm.response.json().data.status).to.eql('in_progress'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tasks/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tasks",
+                "1"
+              ]
+            },
+            "description": "1 numaralı demo görev musa kullanıcısına atanmıştır.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"in_progress\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "25. Geliştirici görev ekleyemez 403",
           "event": [
             {
               "listen": "test",
