@@ -10,14 +10,14 @@ export function createTokenService(secret) {
       jwt.sign({}, secret, {
         algorithm: ALGORITHM,
         issuer: ISSUER,
-        subject: String(userId),
+        subject: userId,
         expiresIn: TOKEN_TTL_SECONDS,
       }),
-    /** @returns {number | null} Token geçerliyse kullanıcı kimliği */
+    /** @returns {string | null} Token geçerliyse kullanıcı kimliği */
     verify(token) {
       try {
         const { sub } = jwt.verify(token, secret, { algorithms: [ALGORITHM], issuer: ISSUER });
-        return Number(sub);
+        return sub ?? null;
       } catch (error) {
         // Yükü JSON olmayan token'larda kütüphane kendi hatası yerine SyntaxError fırlatır.
         if (error instanceof jwt.JsonWebTokenError || error instanceof SyntaxError) return null;

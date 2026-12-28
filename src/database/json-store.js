@@ -2,21 +2,21 @@ import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 /**
- * @typedef {{ users: object[], tasks: object[], nextIds: { users: number, tasks: number } }} Data
+ * @typedef {{ users: object[], tasks: object[], nextTaskId: number }} Data
  */
 
 /** @returns {Data} */
-const emptyData = () => ({ users: [], tasks: [], nextIds: { users: 1, tasks: 1 } });
+const emptyData = () => ({ users: [], tasks: [], nextTaskId: 1 });
 
 const isData = data =>
   Array.isArray(data?.users) &&
   Array.isArray(data.tasks) &&
-  Number.isInteger(data.nextIds?.users) &&
-  Number.isInteger(data.nextIds.tasks);
+  Number.isInteger(data.nextTaskId);
 
 /**
  * Verileri tek bir JSON dosyasında tutar. Ayrı bir veritabanı sunucusu gerekmez.
  * Okuma ve yazma senkron olduğu için aynı süreçteki istekler birbirinin değişikliğini ezemez.
+ * Süreçler arası kilit yoktur: dosyayı aynı anda yalnızca bir süreç değiştirmelidir.
  */
 export function createJsonStore(path) {
   /** @returns {Data} */

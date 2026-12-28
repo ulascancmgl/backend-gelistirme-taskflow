@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint and tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.13', '24']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: docker build -t taskflow .
+      - name: Start the container and register a user
+        run: |
+          set -euo pipefail
+          docker run -d --name api -p 3000:3000 -e JWT_SECRET="$(openssl rand -hex 32)" taskflow
+          curl -sSf --retry 10 --retry-delay 1 --retry-all-errors http://localhost:3000/health
+          curl -sSf http://localhost:3000/auth/register -H 'Content-Type: application/json' \
+            -d '{"username":"ci-user","fullName":"CI User","password":"ci-only-password"}'
+          docker exec api test -s data/taskflow.json
+      - if: failure()
+        run: docker logs api

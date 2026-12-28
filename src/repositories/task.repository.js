@@ -24,7 +24,7 @@ export function createTaskRepository(store) {
   return {
     create: input =>
       store.update(data => {
-        const task = { id: data.nextIds.tasks++, ...input };
+        const task = { id: data.nextTaskId++, ...input };
         data.tasks.push(task);
         return task;
       }),

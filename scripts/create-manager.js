@@ -1,3 +1,4 @@
+// Sunucu kapalıyken çalıştırın: veri dosyasını aynı anda yalnızca bir süreç değiştirmelidir.
 // Yönetici hesabı açar; parolayı ekrana yazmadan sorar: npm run create-manager -- <kullanici-adi> "<Ad Soyad>"
 import { createInterface } from 'node:readline/promises';
 import { Writable } from 'node:stream';

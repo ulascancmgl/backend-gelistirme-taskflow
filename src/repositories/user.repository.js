@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto';
+
 function withoutPassword(user) {
   if (!user) return undefined;
   const { passwordHash: _hidden, ...rest } = user;
@@ -13,7 +15,8 @@ export function createUserRepository(store) {
     create: input =>
       store.update(data => {
         if (data.users.some(user => user.username === input.username)) return undefined;
-        const user = { id: data.nextIds.users++, ...input };
+        // Rastgele kimlik: veri dosyası sıfırlansa bile eski bir token başka bir kullanıcıya denk gelmez.
+        const user = { id: randomUUID(), ...input };
         data.users.push(user);
         return withoutPassword(user);
       }),

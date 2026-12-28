@@ -7,7 +7,7 @@ erDiagram
     USERS ||--o{ TASKS : "atanır (assignee)"
     USERS ||--o{ TASKS : "oluşturur (createdBy)"
     USERS {
-        integer id PK
+        uuid id PK
         text username UK
         text fullName
         text passwordHash
@@ -50,6 +50,7 @@ erDiagram
 
 | Alan | Kural |
 |---|---|
+| `id` | Rastgele UUID; hiçbir zaman yeniden kullanılmaz |
 | `username` | 3-30 karakter; küçük harf (a-z), rakam, `_`, `-`; benzersiz |
 | `fullName` | 2-80 karakter |
 | `password` | 8-128 karakter; yalnızca scrypt özeti saklanır, API yanıtlarında yer almaz |
@@ -59,14 +60,14 @@ erDiagram
 
 ```json
 {
-  "users": [{ "id": 1, "username": "yonetici", "fullName": "Demo Yönetici", "passwordHash": "...", "role": "manager", "createdAt": "..." }],
+  "users": [{ "id": "0b9f...", "username": "yonetici", "fullName": "Demo Yönetici", "passwordHash": "...", "role": "manager", "createdAt": "..." }],
   "tasks": [{ "id": 1, "title": "Giriş ekranındaki çökmeyi düzelt", "priority": "high", "assignee": "musa", "createdBy": "yonetici" }],
-  "nextIds": { "users": 2, "tasks": 2 }
+  "nextTaskId": 2
 }
 ```
 
 - Örnekte görevin bazı alanları kısaltılmıştır.
-- `nextIds`, silinen bir kaydın kimliğinin yeniden kullanılmasını önler.
+- `nextTaskId`, silinen bir görevin kimliğinin yeniden kullanılmasını önler.
 - Her değişiklik önce geçici bir dosyaya yazılır, ardından asıl dosyanın yerine geçer; yarıda kesilen yazma veriyi bozmaz.
-- Dosya tek bir sunucu süreci için tasarlanmıştır. Çok sayıda kayıt veya birden fazla sunucu gerekirse yalnızca
+- Dosya tek bir sunucu süreci için tasarlanmıştır; `create-manager` komutu sunucu kapalıyken çalıştırılmalıdır. Çok sayıda kayıt veya birden fazla sunucu gerekirse yalnızca
   repository katmanı değiştirilerek bir veritabanına geçilebilir.

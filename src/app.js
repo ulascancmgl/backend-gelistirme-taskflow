@@ -21,7 +21,10 @@ export function createApp({
   const app = express();
   app.set('trust proxy', proxyHops);
   app.use(createLogger(output));
-  app.use(helmet());
+  app.use(
+    // API düz HTTP ile de çalışır; bu yönerge tarayıcıyı Swagger dosyaları için HTTPS'e zorlardı.
+    helmet({ contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } } }),
+  );
   app.use(express.json({ limit: '100kb' }));
   app.use(
     createRouter({

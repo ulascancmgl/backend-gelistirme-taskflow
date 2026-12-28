@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, rmSync } from 'node:fs';
 import { test } from 'node:test';
 import jwt from 'jsonwebtoken';
 import { createApi, JWT_SECRET, PASSWORD, TASK } from './helpers/api.js';
@@ -82,7 +82,7 @@ test('token olmadan her korumalı uç 401 döndürür', async () => {
 test('sahte, süresi dolmuş ve imzasız tokenlar reddedilir', async () => {
   const api = createApi();
   const { user } = await api.signIn('musa');
-  const claims = { sub: String(user.id), iss: 'taskflow' };
+  const claims = { sub: user.id, iss: 'taskflow' };
   const now = Math.floor(Date.now() / 1000);
   const tokens = {
     'yanlış anahtar': jwt.sign(claims, 'baska-bir-gizli-anahtar-0123456789abcdef'),
@@ -105,6 +105,14 @@ test('silinen kullanıcının tokenı geçersiz olur, rol değişikliği hemen u
   api.store.update(data => (data.users[0].role = 'manager'));
   assert.equal((await musa.get('/auth/me')).body.data.role, 'manager');
   api.store.update(data => (data.users = []));
+  assert.equal((await musa.get('/auth/me')).status, 401);
+});
+
+test('veri dosyası sıfırlanınca eski token yeni bir kullanıcıya denk gelmez', async () => {
+  const api = createApi();
+  const musa = await api.signIn('musa');
+  rmSync(api.dataFile);
+  await api.signInManager();
   assert.equal((await musa.get('/auth/me')).status, 401);
 });
 
