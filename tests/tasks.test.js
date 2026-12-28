@@ -70,7 +70,7 @@ test('olmayan görev 404, geçersiz kimlik 400 döndürür', async () => {
   const manager = await api.signInManager();
   const missing = await Promise.all([
     manager.get('/tasks/999'),
-    manager.put('/tasks/999').send(TASK),
+    manager.put('/tasks/999').send({ ...TASK, assignee: 'kimse' }),
     manager.patch('/tasks/999').send({ status: 'completed' }),
     manager.delete('/tasks/999'),
   ]);
@@ -104,6 +104,22 @@ test('geçersiz görevde tüm hatalı alanlar birlikte bildirilir', async () => 
 
   assert.equal((await manager.post('/tasks').send([])).status, 400);
   assert.equal((await manager.post('/tasks').send({ ...TASK, assignee: 'kimse' })).status, 400);
+});
+
+test('kontrol karakterleri reddedilir, satır sonu kabul edilir', async () => {
+  const api = createApi();
+  const manager = await api.signInManager();
+  assert.equal((await manager.post('/tasks').send({ ...TASK, title: 'ab\0def' })).status, 400);
+  assert.equal((await manager.post('/tasks').send({ ...TASK, description: 'a\nb' })).status, 201);
+});
+
+test('çok sayıda bilinmeyen alan yanıtı büyütmez', async () => {
+  const api = createApi();
+  const manager = await api.signInManager();
+  const junk = Object.fromEntries(Array.from({ length: 5000 }, (_, i) => [`alan${i}`, 1]));
+  const res = await manager.post('/tasks').send(junk);
+  assert.equal(res.status, 400);
+  assert.ok(res.text.length < 2000);
 });
 
 test('boş PATCH 400 döndürür', async () => {

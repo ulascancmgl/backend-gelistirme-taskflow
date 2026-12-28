@@ -19,7 +19,8 @@ export function createTokenService(secret) {
         const { sub } = jwt.verify(token, secret, { algorithms: [ALGORITHM], issuer: ISSUER });
         return Number(sub);
       } catch (error) {
-        if (error instanceof jwt.JsonWebTokenError) return null;
+        // Yükü JSON olmayan token'larda kütüphane kendi hatası yerine SyntaxError fırlatır.
+        if (error instanceof jwt.JsonWebTokenError || error instanceof SyntaxError) return null;
         throw error;
       }
     },

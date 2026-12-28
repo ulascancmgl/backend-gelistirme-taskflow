@@ -87,7 +87,8 @@ biçimindedir. Hatalar tek bir yapıyı izler:
 | Tehdit | Önlem |
 |---|---|
 | Kayıtta kendini yönetici yapma | `role` alanı kabul edilmez, istek 400 ile reddedilir |
-| Parola tahmini | Deneme sınırı; kullanıcı adı ve parola hatasında aynı mesaj |
+| Parola tahmini | IP başına 15 dakikada 10 hatalı deneme; kullanıcı adı ve parola hatasında aynı mesaj. Çok sayıda IP'den yapılan tahmin ayrıca engellenmez |
+| Giriş ucunu aşırı yükleme | IP başına 15 dakikada en fazla 100 giriş |
 | Kullanıcı adı keşfi | Kullanıcı yoksa da aynı maliyette parola kontrolü yapılır. Kayıt ucundaki 409 yanıtı adın kullanıldığını yine de gösterir; bu, bilinçli kabul edilen bir sınırdır |
 | Veri dosyası sızıntısı | Parolalar kullanıcıya özel tuz ile scrypt özeti olarak saklanır |
 | Sahte token | Yalnızca HS256, en az 32 karakterlik gizli anahtar, 1 saatlik süre |

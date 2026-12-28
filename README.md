@@ -14,7 +14,8 @@ Node.js 22.13 veya üzeri gerekir.
 
 ```bash
 npm install
-npm run setup   # .env dosyasını ve demo verisini oluşturur
+npm run setup   # rastgele anahtarlı .env dosyasını oluşturur
+npm run seed    # demo hesaplarını ve görevlerini ekler
 npm start
 ```
 

@@ -15,9 +15,11 @@ const DEFAULT_AUTH_ATTEMPT_LIMIT = 10;
 export function createApp({
   services,
   output = console,
+  proxyHops = 0,
   authAttemptLimit = DEFAULT_AUTH_ATTEMPT_LIMIT,
 }) {
   const app = express();
+  app.set('trust proxy', proxyHops);
   app.use(createLogger(output));
   app.use(helmet());
   app.use(express.json({ limit: '100kb' }));

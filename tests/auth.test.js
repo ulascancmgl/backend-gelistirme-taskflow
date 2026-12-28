@@ -91,6 +91,7 @@ test('sahte, süresi dolmuş ve imzasız tokenlar reddedilir', async () => {
     'imzasız': jwt.sign(claims, null, { algorithm: 'none' }),
     'başka yayıncı': jwt.sign({ ...claims, iss: 'baska' }, JWT_SECRET),
     'bozuk': 'abc',
+    'JSON olmayan yük': [Buffer.from('{"typ":"JWT","alg":"HS256"}').toString('base64url'), 'YWJj', 'YWJj'].join('.'),
   };
   for (const [name, token] of Object.entries(tokens)) {
     const res = await api.anonymous.get('/auth/me').set(bearer(token));
@@ -118,4 +119,25 @@ test('başarısız girişler sınırlanır, başarılı girişler sayılmaz', as
   const blocked = await login(PASSWORD);
   assert.equal(blocked.status, 429);
   assert.equal(blocked.body.error.code, 'TOO_MANY_REQUESTS');
+});
+
+test('proxy arkasındaki istemciler ayrı ayrı sınırlanır', async () => {
+  const api = createApi({ authAttemptLimit: 1, proxyHops: 1 });
+  const login = ip =>
+    api.anonymous
+      .post('/auth/login')
+      .set('X-Forwarded-For', ip)
+      .send({ username: 'kimse', password: 'yanlis' });
+  assert.equal((await login('203.0.113.1')).status, 401);
+  assert.equal((await login('203.0.113.1')).status, 429);
+  assert.equal((await login('203.0.113.2')).status, 401);
+});
+
+test('eşzamanlı doğru girişler kullanıcıyı kilitlemez', async () => {
+  const api = createApi({ authAttemptLimit: 2 });
+  await api.signIn('musa');
+  const login = () =>
+    api.anonymous.post('/auth/login').send({ username: 'musa', password: PASSWORD });
+  await Promise.all(Array.from({ length: 6 }, login));
+  assert.equal((await login()).status, 200);
 });

@@ -61,6 +61,7 @@ export function createTaskService({ tasks, users, now = () => new Date() }) {
 
     replace(user, id, input) {
       requireManager(user);
+      requireTask(tasks.findById(id));
       return save(id, input);
     },
 

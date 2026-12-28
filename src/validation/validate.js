@@ -1,5 +1,9 @@
 import { validationError } from '../errors/app-error.js';
 
+/** Çok sayıda bilinmeyen alan içeren istek, kendisinden büyük bir yanıt üretmesin. */
+const MAX_UNKNOWN_FIELDS = 10;
+const MAX_FIELD_NAME_LENGTH = 50;
+
 /**
  * @typedef {{ rule: import('./rules.js').Rule, required?: boolean, default?: unknown }} Field
  * @typedef {Record<string, Field>} Schema
@@ -18,6 +22,8 @@ export function validate(schema, input, { partial = false } = {}) {
 
   const details = Object.keys(input)
     .filter(name => !Object.hasOwn(schema, name))
+    .slice(0, MAX_UNKNOWN_FIELDS)
+    .map(name => name.slice(0, MAX_FIELD_NAME_LENGTH))
     .map(name => ({ field: name, message: `${name} alanı desteklenmiyor.` }));
   const output = {};
 

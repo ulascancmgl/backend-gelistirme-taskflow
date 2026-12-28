@@ -3,9 +3,13 @@
  * @typedef {(value: unknown) => { value?: unknown, error?: string }} Rule
  */
 
+/** Satır sonu ve sekme dışındaki kontrol karakterleri */
+const CONTROL_CHARACTERS = /(?![\n\r\t])\p{Cc}/u;
+
 /** @returns {Rule} Baştaki ve sondaki boşlukları atılmış metin */
 export const text = (min, max) => value => {
   if (typeof value !== 'string') return { error: 'metin olmalıdır' };
+  if (CONTROL_CHARACTERS.test(value)) return { error: 'geçersiz karakter içeriyor' };
   const trimmed = value.trim();
   if (trimmed.length < min || trimmed.length > max) {
     return { error: `${min} ile ${max} karakter arasında olmalıdır` };

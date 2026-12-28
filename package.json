@@ -28,7 +28,8 @@
     "dev": "node --watch --env-file-if-exists=.env src/server.js",
     "test": "node --test 'tests/**/*.test.js'",
     "lint": "eslint .",
-    "setup": "node scripts/setup.js && node --env-file=.env scripts/seed.js",
-    "create-manager": "node --env-file-if-exists=.env scripts/create-manager.js"
+    "setup": "node scripts/setup.js",
+    "create-manager": "node --env-file-if-exists=.env scripts/create-manager.js",
+    "seed": "node --env-file=.env scripts/seed.js"
   }
 }

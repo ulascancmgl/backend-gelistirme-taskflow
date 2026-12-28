@@ -6,7 +6,10 @@ import { createServices } from './services/index.js';
 const config = loadConfig(process.env);
 const store = createJsonStore(config.dataFile);
 store.read(); // Bozuk veri dosyasıyla sunucu hiç başlamasın.
-const app = createApp({ services: createServices({ store, jwtSecret: config.jwtSecret }) });
+const app = createApp({
+  services: createServices({ store, jwtSecret: config.jwtSecret }),
+  proxyHops: config.proxyHops,
+});
 
 const server = app.listen(config.port, error => {
   if (error) throw error;
