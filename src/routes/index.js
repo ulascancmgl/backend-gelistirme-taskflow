@@ -1,8 +1,12 @@
 import { Router } from 'express';
+import { createAuthRouter } from './auth.routes.js';
 import { createHealthRouter } from './health.routes.js';
+import { createTaskRouter } from './task.routes.js';
 
-export function createRouter() {
+export function createRouter(dependencies) {
   const router = Router();
   router.use('/health', createHealthRouter());
+  router.use('/auth', createAuthRouter(dependencies));
+  router.use('/tasks', createTaskRouter(dependencies));
   return router;
 }

@@ -1,14 +1,33 @@
 import express from 'express';
+import helmet from 'helmet';
+import { createAuthController } from './controllers/auth.controller.js';
+import { createTaskController } from './controllers/task.controller.js';
+import { createAuthenticate } from './middleware/authenticate.js';
 import { createErrorHandler } from './middleware/error-handler.js';
+import { createLogger } from './middleware/logger.js';
 import { notFoundHandler } from './middleware/not-found.js';
 import { createRouter } from './routes/index.js';
 
+const DEFAULT_AUTH_ATTEMPT_LIMIT = 10;
+
 /** Express uygulamasını kurar; port dinlemez, bu yüzden testlerde doğrudan kullanılabilir. */
-export function createApp({ output = console } = {}) {
+export function createApp({
+  services,
+  output = console,
+  authAttemptLimit = DEFAULT_AUTH_ATTEMPT_LIMIT,
+}) {
   const app = express();
-  app.disable('x-powered-by');
+  app.use(createLogger(output));
+  app.use(helmet());
   app.use(express.json({ limit: '100kb' }));
-  app.use(createRouter());
+  app.use(
+    createRouter({
+      authController: createAuthController(services.authService),
+      taskController: createTaskController(services.taskService),
+      authenticate: createAuthenticate(services.authService),
+      authAttemptLimit,
+    }),
+  );
   app.use(notFoundHandler);
   app.use(createErrorHandler(output));
   return app;

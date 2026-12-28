@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import {
   existsSync,
   lstatSync,
-  mkdirSync,
+  mkdtempSync,
   readdirSync,
   readFileSync,
   writeFileSync,
@@ -22,8 +22,8 @@ const option = (name, fallback) => {
 const root = resolve(option('--root', process.cwd()));
 const gates = new Set(option('--gates', '1,2,3,4').split(',').map(Number));
 const strict = argv.includes('--strict');
-const logDir = join(tmpdir(), 'quality-gate', basename(root));
-mkdirSync(logDir, { recursive: true });
+// A private, unpredictable directory: a fixed path in a shared temp folder could be a planted symlink.
+const logDir = mkdtempSync(join(tmpdir(), `quality-gate-${basename(root)}-`));
 
 const IGNORED = new Set([
   'node_modules',
@@ -93,7 +93,7 @@ function run(
     return record(gate, name, 'SKIP', `${command} is not installed`);
   const log = join(logDir, `g${gate}-${name.replace(/[^\w.-]+/g, '_')}.log`);
   const text = `${out.stdout ?? ''}${out.stderr ?? ''}${out.error ?? ''}`;
-  writeFileSync(log, redact ? '' : text);
+  writeFileSync(log, redact ? '' : text, { mode: 0o600, flag: 'wx' });
   const { ok, summary } = judge ? judge(out) : { ok: out.status === 0 };
   const tail = summary ?? text.trim().split('\n').slice(-12).join('\n');
   record(
@@ -216,12 +216,17 @@ function highSeverity(out) {
       summary: `scanner exit ${out.status}: ${out.stderr.trim().slice(-400)}`,
     };
   const found = [];
+  let advisories = 0;
   for (const result of JSON.parse(out.stdout || '{}').results ?? []) {
     for (const item of result.packages ?? []) {
       for (const group of item.groups ?? []) {
+        advisories += 1;
         // Malware advisories carry no score and must never pass.
-        const malware = group.ids.some(id => id.startsWith('MAL-'));
-        if (malware || Number(group.max_severity) >= 7)
+        const ids = [...(group.ids ?? []), ...(group.aliases ?? [])];
+        const malware = ids.some(id => id.startsWith('MAL-'));
+        const score = Number.parseFloat(group.max_severity);
+        // An advisory without a readable score is treated as severe, not as harmless.
+        if (malware || !Number.isFinite(score) || score >= 7)
           found.push(
             `${relative(root, result.source.path)}: ${item.package.name}@${
               item.package.version
@@ -231,8 +236,8 @@ function highSeverity(out) {
     }
   }
   return {
-    // Exit 1 means advisories exist: an empty report then means it was not read.
-    ok: found.length === 0 && (out.status === 0 || Boolean(out.stdout)),
+    // Exit 1 means advisories exist: a report without any then means it was not understood.
+    ok: found.length === 0 && (out.status === 0 || advisories > 0),
     summary: `${found.length} high/critical\n${found.slice(0, 15).join('\n')}`,
   };
 }
@@ -330,6 +335,7 @@ function security() {
   );
   const lockNames = [
     'package-lock.json',
+    'npm-shrinkwrap.json',
     'yarn.lock',
     'pnpm-lock.yaml',
     'Gemfile.lock',
@@ -342,6 +348,8 @@ function security() {
   const locks = dirs.flatMap(d =>
     lockNames.filter(n => has(d, n)).map(n => join(d, n)),
   );
+  for (const d of dirs.filter(d => !lockNames.some(n => has(d, n))))
+    record(3, label(d, 'dependencies'), 'FAIL', 'no lockfile, so dependencies cannot be checked');
   if (locks.length)
     run(
       3,

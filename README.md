@@ -2,7 +2,7 @@
 
 Mobil uygulama stüdyosu için görev dağılımı REST API'si. Node.js ve Express ile geliştirilmektedir.
 
-> Proje aşama aşama geliştiriliyor. Şu an: **Aşama 2, backend altyapısı**.
+> Proje aşama aşama geliştiriliyor. Şu an: **Aşama 3, görev yönetimi, logger ve kullanıcı girişi**.
 
 - [Proje Tanıtım Dokümanı](<docs/Backend Geliştirme - Proje Tanıtım Dokümanı.pdf>)
 - [Veri Modeli](docs/veri-modeli.md)
@@ -14,7 +14,10 @@ Node.js 22.13 veya üzeri gerekir.
 
 ```bash
 npm install
+npm run setup   # .env dosyasını ve demo verisini oluşturur
 npm start
 ```
 
 Sunucu `http://localhost:3000` adresinde açılır; `GET /health` ile kontrol edilebilir.
+
+Demo hesapları `yonetici`, `musa` ve `elif`; hepsinin parolası `taskflow-demo`. Yalnızca yerel deneme içindir.
